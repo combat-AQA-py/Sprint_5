@@ -29,6 +29,11 @@ class MainPageLocators:
     FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::*")
     FILLINGS_HEADER = (By.XPATH, "//h2[text()='Начинки']")
 
+    # Активная вкладка раздела: у активной вкладки есть класс tab_type_current
+    BUNS_ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_type_current') and .//span[text()='Булки']]")
+    SAUCES_ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_type_current') and .//span[text()='Соусы']]")
+    FILLINGS_ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_type_current') and .//span[text()='Начинки']]")
+
 
 class LoginPageLocators:
     # Заголовок формы «Вход»
