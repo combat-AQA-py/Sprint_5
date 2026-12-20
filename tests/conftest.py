@@ -11,7 +11,8 @@ from locators import (
     RegistrationPageLocators,
     ProfilePageLocators,
 )
-from data.data import Urls, Generators
+from data.data import Urls
+from generators import Generators
 
 
 @pytest.fixture

@@ -3,7 +3,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
 from locators import RegistrationPageLocators, LoginPageLocators
-from data.data import Urls, Generators
+from data.data import Urls
+from generators import Generators
 
 
 class TestRegistration:
