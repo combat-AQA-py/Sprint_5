@@ -1,3 +1,4 @@
+import logging
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -13,6 +14,8 @@ from locators import (
 )
 from data.data import Urls
 from generators import Generators
+
+logger = logging.getLogger(__name__)
 
 
 @pytest.fixture
@@ -35,7 +38,7 @@ def driver():
 
 
 @pytest.fixture
-def registered_user(driver):
+def registered_user(request, driver):
     """
     Предусловие: новый пользователь зарегистрирован через UI.
     Возвращает кортеж (имя, email, пароль).
@@ -66,10 +69,13 @@ def registered_user(driver):
             message="После регистрации нет редиректа на /login и не появилась форма входа",
         )
     except TimeoutException:
-        # Диагностика: печатаем, где мы реально находимся, и сохраняем скриншот
-        print("\nURL после регистрации:", driver.current_url)
-        print("Заголовок страницы:", driver.title)
-        driver.save_screenshot("registration_fail.png")
+        # Диагностика: логируем, где мы реально находимся, и сохраняем скриншот
+        logger.error(
+            "Регистрация не подтверждена. URL: %s, заголовок: %s",
+            driver.current_url,
+            driver.title,
+        )
+        driver.save_screenshot(f"registration_fail_{request.node.name}.png")
         raise
 
     return name, email, password

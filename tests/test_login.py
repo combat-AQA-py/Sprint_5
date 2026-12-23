@@ -16,17 +16,30 @@ class TestLogin:
         """Ожидание загрузки главной страницы после входа."""
         wait = WebDriverWait(driver, 10)
         wait.until(EC.visibility_of_element_located(MainPageLocators.ORDER_BUTTON))
-        
+
+    def assert_user_logged_in(self, driver):
+        """
+        Проверка авторизации: пользователь на главной,
+        кнопка «Войти в аккаунт» сменилась на «Оформить заказ».
+        """
+        self.wait_main_page(driver)
+        assert driver.current_url == Urls.URL_MAIN, (
+            f"После входа ожидается главная страница, фактически: {driver.current_url}"
+        )
+        assert driver.find_element(*MainPageLocators.ORDER_BUTTON).is_displayed(), (
+            "После входа не отображается кнопка «Оформить заказ»"
+        )
+
     def test_login_by_main_page_button(self, driver, registered_user):
         """
         Сценарий: вход через кнопку «Войти в аккаунт» на главной странице.
         Ожидаемый результат: пользователь авторизован и оказался на главной.
         """
         _, email, password = registered_user
-        
+
         # возвращаемся на главную, где живёт кнопка «Войти в аккаунт»
         driver.get(Urls.URL_MAIN)
-        
+
         # element_to_be_clickable сам переищет элемент, даже если DOM перерисовался
         wait = WebDriverWait(driver, 10)
         wait.until(EC.element_to_be_clickable(MainPageLocators.LOGIN_IN_ACCOUNT_BUTTON)).click()
@@ -35,7 +48,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
 
-        self.wait_main_page(driver)
+        self.assert_user_logged_in(driver)
 
     def test_login_by_profile_link(self, driver, registered_user):
         """
@@ -49,7 +62,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
 
-        self.wait_main_page(driver)
+        self.assert_user_logged_in(driver)
 
     def test_login_by_registration_form_button(self, driver, registered_user):
         """
@@ -64,7 +77,7 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
 
-        self.wait_main_page(driver)
+        self.assert_user_logged_in(driver)
 
     def test_login_by_password_recovery_button(self, driver, registered_user):
         """
@@ -79,4 +92,4 @@ class TestLogin:
         driver.find_element(*LoginPageLocators.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPageLocators.LOGIN_BUTTON).click()
 
-        self.wait_main_page(driver)
+        self.assert_user_logged_in(driver)
